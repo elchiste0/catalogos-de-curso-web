@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academia Digital - Cursos</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Academia Digital</h1>
+      <p class="subtitle">
+        Explora nuestros <span id="course-count">0</span> cursos especializados
+      </p>
+    </header>
+
+    <div class="controls-container">
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="¿Qué quieres aprender hoy?"
+        />
+      </div>
+
+      <div class="filter-group">
+        <button class="filter-btn active" data-category="Todos">Todos</button>
+        <button class="filter-btn" data-category="Programación">
+          Programación
+        </button>
+        <button class="filter-btn" data-category="Diseño">Diseño</button>
+        <button class="filter-btn" data-category="Data">Data</button>
+        <button class="filter-btn" data-category="Marketing">Marketing</button>
+        <button class="filter-btn" data-category="Ofimática">Ofimática</button>
+      </div>
+    </div>
+
+    <main>
+      <div class="courses-grid" id="grid"></div>
+    </main>
+
+    <section class="contact-section">
+      <div class="contact-card">
+        <h2>¿Tienes alguna duda?</h2>
+        <p>Campos obligatorios (*)</p>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label>Nombre *</label>
+            <input
+              type="text"
+              id="formNombre"
+              placeholder="Tu nombre completo"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Correo *</label>
+            <input
+              type="email"
+              id="formEmail"
+              placeholder="correo@ejemplo.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Curso de interés *</label>
+            <select id="courseSelect" required>
+              <option value="">Selecciona un curso</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Mensaje *</label>
+            <textarea
+              id="formMensaje"
+              rows="4"
+              placeholder="Escribe tu consulta aquí..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-send-form">Enviar Consulta</button>
+        </form>
+
+        <div id="formFeedback" class="feedback-container"></div>
+      </div>
+    </section>
+
+    <div id="courseModal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close-modal" onclick="cerrarModal()">&times;</span>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
